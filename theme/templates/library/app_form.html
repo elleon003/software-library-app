@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit{% else %}Add{% endif %} App - Software Library{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">{% if form.instance.pk %}Edit{% else %}Add New{% endif %} App</h1>
+
+    <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">App Name *</span></label>{{ form.name }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Type *</span></label>{{ form.app_type }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Category</span></label>{{ form.category }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Owner/Vendor</span></label>{{ form.owner }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Initial Cost</span></label>{{ form.initial_cost }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Renewal Cost *</span></label>{{ form.renewal_cost }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Currency</span></label>{{ form.currency }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Renewal Frequency</span></label>{{ form.renewal_frequency }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Purchase Date</span></label>{{ form.purchase_date }}</div>
+                    <div class="form-control"><label class="label"><span class="label-text font-semibold">Renewal Date</span></label>{{ form.renewal_date }}</div>
+                </div>
+
+                <div class="form-control mt-4"><label class="label"><span class="label-text font-semibold">Description</span></label>{{ form.description }}</div>
+                <div class="form-control mt-4"><label class="label"><span class="label-text font-semibold">App URL</span></label>{{ form.app_url }}</div>
+                <div class="form-control mt-4"><label class="label"><span class="label-text font-semibold">Login URL</span></label>{{ form.login_url }}</div>
+
+                <div class="flex gap-4 mt-4">
+                    <label class="cursor-pointer label gap-2">{{ form.is_lifetime_deal }}<span class="label-text">Lifetime Deal</span></label>
+                    <label class="cursor-pointer label gap-2">{{ form.is_active }}<span class="label-text">Active</span></label>
+                    <label class="cursor-pointer label gap-2">{{ form.is_trial }}<span class="label-text">Trial</span></label>
+                </div>
+
+                <div class="card-actions justify-end mt-6 gap-2">
+                    <a href="{% if form.instance.pk %}{% url 'library:app_detail' team_slug=team.slug slug=form.instance.slug %}{% else %}{% url 'library:app_list' team_slug=team.slug %}{% endif %}" class="btn btn-ghost">Cancel</a>
+                    <button type="submit" class="btn btn-primary">{% if form.instance.pk %}Save Changes{% else %}Add App{% endif %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

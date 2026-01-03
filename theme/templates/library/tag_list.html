@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Tags - {{ team.name }}{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between mb-6">
+        <h1 class="text-3xl font-bold">Tags</h1>
+        <a href="{% url 'library:tag_create' team_slug=team.slug %}" class="btn btn-primary">Add Tag</a>
+    </div>
+    <div class="flex flex-wrap gap-3">
+        {% for tag in tags %}
+        <div class="badge badge-lg" style="background-color: {{ tag.color }}; color: white;">{{ tag.name }}</div>
+        {% empty %}
+        <p class="text-center py-8 text-base-content/60 w-full">No tags yet</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

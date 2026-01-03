@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete {{ object.name }} - Software Library{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-error">Confirm Deletion</h2>
+            <p class="py-4">Are you sure you want to delete <strong>{{ object.name }}</strong>? This action cannot be undone.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="card-actions justify-end gap-2">
+                    <a href="{% url 'library:app_detail' team_slug=team.slug slug=object.slug %}" class="btn btn-ghost">Cancel</a>
+                    <button type="submit" class="btn btn-error">Delete App</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<!-- Stats Card Component -->
+<div class="stat bg-base-200 rounded-lg {{ stat_class|default:'stat-primary' }}">
+    <div class="stat-title text-base-content/60">{{ title }}</div>
+    <div class="stat-value text-primary">{{ value }}</div>
+    {% if description %}
+    <div class="stat-desc text-base-content/50">{{ description }}</div>
+    {% endif %}
+</div>

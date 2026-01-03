@@ -1,0 +1,6 @@
+<!-- Renewal Alert Component -->
+{% if app.is_expired %}
+    <div class="badge badge-error">Expired</div>
+{% elif app.is_expiring_soon %}
+    <div class="badge badge-warning">Expires in {{ app.days_until_renewal }} days</div>
+{% endif %}

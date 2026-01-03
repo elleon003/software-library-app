@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Apps - {{ team.name }} - Software Library{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">Apps</h1>
+        <a href="{% url 'library:app_create' team_slug=team.slug %}" class="btn btn-primary">Add App</a>
+    </div>
+
+    <!-- Apps Grid -->
+    {% if apps %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for app in apps %}
+            <a href="{% url 'library:app_detail' team_slug=team.slug slug=app.slug %}" class="card bg-base-200 shadow-xl card-hover">
+                <div class="card-body">
+                    <div class="flex items-start gap-3">
+                        <div class="avatar placeholder">
+                            {% if app.logo %}
+                            <div class="w-12 rounded-lg"><img src="{{ app.logo.url }}" alt="{{ app.name }}"></div>
+                            {% else %}
+                            <div class="bg-primary text-primary-content rounded-lg w-12"><span>{{ app.name|first|upper }}</span></div>
+                            {% endif %}
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="card-title text-lg">{{ app.name }}</h2>
+                            <div class="flex gap-1 mt-2">
+                                <span class="badge badge-sm">{{ app.get_app_type_display }}</span>
+                                {% if app.is_lifetime_deal %}<span class="badge badge-accent badge-sm">LTD</span>{% endif %}
+                                {% if app.is_trial %}<span class="badge badge-info badge-sm">Trial</span>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="font-semibold text-primary">${{ app.renewal_cost }} / {{ app.get_renewal_frequency_display }}</p>
+                        {% if app.renewal_date %}<p class="text-sm text-base-content/60">Renews: {{ app.renewal_date }}</p>{% endif %}
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card bg-base-200 shadow-xl"><div class="card-body text-center py-16">
+            <p class="text-xl text-base-content/60">No apps found</p>
+            <a href="{% url 'library:app_create' team_slug=team.slug %}" class="btn btn-primary mt-4">Add Your First App</a>
+        </div></div>
+    {% endif %}
+</div>
+{% endblock %}

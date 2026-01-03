@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Vendors - {{ team.name }}{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex justify-between mb-6">
+        <h1 class="text-3xl font-bold">Vendors</h1>
+        <a href="{% url 'library:owner_create' team_slug=team.slug %}" class="btn btn-primary">Add Vendor</a>
+    </div>
+    <div class="grid gap-4">
+        {% for owner in owners %}
+        <div class="card bg-base-200 shadow"><div class="card-body"><h2 class="card-title">{{ owner.name }}</h2><p class="text-sm text-base-content/60">{{ owner.website }}</p></div></div>
+        {% empty %}
+        <p class="text-center py-8 text-base-content/60">No vendors yet</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}My Teams - Software Library{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-4xl font-bold gradient-purple-cyan bg-clip-text text-transparent">My Teams</h1>
+            <p class="text-base-content/70 mt-2">Select a team to manage your software library</p>
+        </div>
+        <a href="{% url 'library:team_create' %}" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+            </svg>
+            Create Team
+        </a>
+    </div>
+
+    {% if memberships %}
+        <!-- Teams Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for membership in memberships %}
+                <a href="{% url 'library:dashboard' team_slug=membership.team.slug %}" class="card bg-base-200 shadow-xl card-hover">
+                    <div class="card-body">
+                        <!-- Logo or Initial -->
+                        <div class="flex items-center gap-4 mb-4">
+                            {% if membership.team.logo %}
+                                <div class="avatar">
+                                    <div class="w-16 rounded-xl">
+                                        <img src="{{ membership.team.logo.url }}" alt="{{ membership.team.name }}" />
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="avatar placeholder">
+                                    <div class="bg-primary text-primary-content rounded-xl w-16">
+                                        <span class="text-2xl font-bold">{{ membership.team.name|first|upper }}</span>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <div class="flex-1">
+                                <h2 class="card-title text-xl">{{ membership.team.name }}</h2>
+                                <span class="badge badge-sm {% if membership.role == 'owner' %}badge-primary{% elif membership.role == 'admin' %}badge-secondary{% else %}badge-ghost{% endif %}">
+                                    {{ membership.get_role_display }}
+                                </span>
+                            </div>
+                        </div>
+
+                        {% if membership.team.description %}
+                            <p class="text-base-content/70 text-sm line-clamp-2">{{ membership.team.description }}</p>
+                        {% endif %}
+
+                        <div class="card-actions justify-end mt-4">
+                            <button class="btn btn-sm btn-ghost">View Dashboard →</button>
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Empty State -->
+        <div class="card bg-base-200 shadow-xl">
+            <div class="card-body items-center text-center py-16">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-primary/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <h3 class="text-2xl font-bold mb-2">No Teams Yet</h3>
+                <p class="text-base-content/70 mb-6">Create your first team to start managing your software subscriptions</p>
+                <a href="{% url 'library:team_create' %}" class="btn btn-primary">Create Your First Team</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

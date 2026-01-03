@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Add Vendor - {{ team.name }}{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Add Vendor</h1>
+    <div class="card bg-base-200 shadow-xl"><div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-control mb-4"><label class="label"><span class="label-text">Name *</span></label>{{ form.name }}</div>
+            <div class="form-control mb-4"><label class="label"><span class="label-text">Website</span></label>{{ form.website }}</div>
+            <div class="form-control mb-4"><label class="label"><span class="label-text">Support Email</span></label>{{ form.support_email }}</div>
+            <div class="card-actions justify-end gap-2 mt-6">
+                <a href="{% url 'library:owner_list' team_slug=team.slug %}" class="btn btn-ghost">Cancel</a>
+                <button type="submit" class="btn btn-primary">Add Vendor</button>
+            </div>
+        </form>
+    </div></div>
+</div>
+{% endblock %}

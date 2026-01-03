@@ -3,9 +3,7 @@
 
 @plugin "@tailwindcss/typography";
 
-@plugin "daisyui" {
-  themes: light --default, dark --prefersdark, synthwave;
-}
+@plugin "daisyui";
 
 /**
   * A catch-all path to Django template files, JavaScript, and Python files
@@ -15,3 +13,71 @@
   * the scope of this path.
   */
 @source "../../../**/*.{html,py,js}";
+
+/* DaisyUI Theme Configuration */
+@theme {
+  --color-primary: #a855f7;
+  --color-secondary: #06b6d4;
+  --color-accent: #8b5cf6;
+  --color-neutral: #1e293b;
+  --color-base-100: #0f172a;
+  --color-base-200: #1e293b;
+  --color-base-300: #334155;
+  --color-info: #3b82f6;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+/* Custom styles for the Software Library app */
+body {
+  @apply bg-base-100 text-base-content;
+}
+
+/* Gradient backgrounds */
+.gradient-purple-cyan {
+  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+}
+
+/* Card hover effects */
+.card-hover {
+  @apply transition-all duration-200 hover:shadow-xl hover:scale-[1.02];
+}
+
+/* Badge styles */
+.badge-ltd {
+  @apply badge-accent;
+}
+
+.badge-expiring {
+  @apply badge-warning;
+}
+
+.badge-expired {
+  @apply badge-error;
+}
+
+.badge-active {
+  @apply badge-success;
+}
+
+/* Stats card gradients */
+.stat-primary {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(168, 85, 247, 0.05) 100%);
+  border-left: 4px solid #a855f7;
+}
+
+.stat-secondary {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
+  border-left: 4px solid #06b6d4;
+}
+
+.stat-success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border-left: 4px solid #10b981;
+}
+
+.stat-warning {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+  border-left: 4px solid #f59e0b;
+}

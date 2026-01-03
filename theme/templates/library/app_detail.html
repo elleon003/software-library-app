@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ app.name }} - Software Library{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <div class="breadcrumbs text-sm">
+            <ul>
+                <li><a href="{% url 'library:dashboard' team_slug=team.slug %}">Dashboard</a></li>
+                <li><a href="{% url 'library:app_list' team_slug=team.slug %}">Apps</a></li>
+                <li>{{ app.name }}</li>
+            </ul>
+        </div>
+        <div class="flex gap-2">
+            <a href="{% url 'library:app_edit' team_slug=team.slug slug=app.slug %}" class="btn btn-primary btn-sm">Edit</a>
+            {% if user_role == 'owner' or user_role == 'admin' %}
+            <a href="{% url 'library:app_delete' team_slug=team.slug slug=app.slug %}" class="btn btn-error btn-sm">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card bg-base-200 shadow-xl">
+        <div class="card-body">
+            <!-- Header -->
+            <div class="flex items-start gap-4 mb-6">
+                <div class="avatar placeholder">
+                    {% if app.logo %}
+                    <div class="w-20 rounded-xl"><img src="{{ app.logo.url }}" alt="{{ app.name }}"></div>
+                    {% else %}
+                    <div class="bg-primary text-primary-content rounded-xl w-20"><span class="text-3xl">{{ app.name|first|upper }}</span></div>
+                    {% endif %}
+                </div>
+                <div class="flex-1">
+                    <h1 class="text-3xl font-bold">{{ app.name }}</h1>
+                    <div class="flex gap-2 mt-2">
+                        <span class="badge badge-lg">{{ app.get_app_type_display }}</span>
+                        {% if app.is_lifetime_deal %}<span class="badge badge-accent">Lifetime Deal</span>{% endif %}
+                        {% if app.is_active %}<span class="badge badge-success">Active</span>{% else %}<span class="badge">Inactive</span>{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Financial</h3>
+                    <div class="space-y-2">
+                        <p><span class="text-base-content/60">Initial Cost:</span> ${{ app.initial_cost }}</p>
+                        <p><span class="text-base-content/60">Renewal Cost:</span> ${{ app.renewal_cost }}</p>
+                        <p><span class="text-base-content/60">Frequency:</span> {{ app.get_renewal_frequency_display }}</p>
+                        <p><span class="text-base-content/60">Annual Cost:</span> <strong class="text-primary">${{ app.annual_cost|floatformat:2 }}</strong></p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Dates</h3>
+                    <div class="space-y-2">
+                        {% if app.purchase_date %}<p><span class="text-base-content/60">Purchased:</span> {{ app.purchase_date }}</p>{% endif %}
+                        {% if app.renewal_date %}<p><span class="text-base-content/60">Renewal Date:</span> {{ app.renewal_date }}</p>{% endif %}
+                        {% if app.trial_end_date %}<p><span class="text-base-content/60">Trial Ends:</span> {{ app.trial_end_date }}</p>{% endif %}
+                        {% if app.days_until_renewal %}
+                            <p class="font-semibold">
+                                {% if app.days_until_renewal < 0 %}
+                                    <span class="text-error">Expired {{ app.days_until_renewal|abs }} days ago</span>
+                                {% elif app.days_until_renewal <= 30 %}
+                                    <span class="text-warning">{{ app.days_until_renewal }} days until renewal</span>
+                                {% endif %}
+                            </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links -->
+            {% if app.app_url or app.login_url %}
+            <div class="mt-6">
+                <h3 class="font-semibold text-lg mb-4">Links</h3>
+                <div class="flex gap-2">
+                    {% if app.app_url %}<a href="{{ app.app_url }}" target="_blank" class="btn btn-outline btn-sm">Visit Website →</a>{% endif %}
+                    {% if app.login_url %}<a href="{{ app.login_url }}" target="_blank" class="btn btn-primary btn-sm">Login →</a>{% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if app.description %}
+            <div class="mt-6">
+                <h3 class="font-semibold text-lg mb-2">Description</h3>
+                <p class="text-base-content/70">{{ app.description }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
