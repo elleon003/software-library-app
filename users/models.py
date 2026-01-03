@@ -37,6 +37,15 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     is_staff = models.BooleanField(default=False)
     date_joined = models.DateTimeField(auto_now_add=True)
 
+    # Extended profile fields
+    avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
+    timezone = models.CharField(max_length=50, default='America/New_York')
+    notification_preferences = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text="User notification preferences as JSON"
+    )
+
     objects = CustomUserManager()
 
     USERNAME_FIELD = 'email'

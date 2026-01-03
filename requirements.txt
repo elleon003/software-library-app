@@ -18,3 +18,11 @@ redis==7.1.0
 
 # Allows for easy management of package updates
 pip-review==1.3.0
+
+# Library app dependencies
+Pillow==11.1.0                    # Image handling for logos
+django-cryptography==1.1          # Field encryption for credentials
+pandas==2.2.3                     # Data export
+openpyxl==3.1.5                   # Excel export
+django-filter==24.3               # Advanced filtering
+python-slugify==8.0.4             # Better slugs

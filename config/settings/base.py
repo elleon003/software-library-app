@@ -27,10 +27,12 @@ INSTALLED_APPS = [
     'tailwind',
     'social_django',
     'sesame',
-    
+    'django_filters',
+
     # Local apps
     'theme',
     'users',
+    'library',
 ]
 
 MIDDLEWARE = [
@@ -91,6 +93,10 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Media files (User uploads)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -123,7 +129,7 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'noreply@example.com')
 
 # Login/Logout URLs
 LOGIN_URL = '/users/login/'
-LOGIN_REDIRECT_URL = '/mindflow/'
+LOGIN_REDIRECT_URL = '/library/teams/'
 LOGOUT_REDIRECT_URL = '/'
 
 SOCIAL_AUTH_JSONFIELD_ENABLED = True
